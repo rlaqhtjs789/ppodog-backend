@@ -1,0 +1,15 @@
+model Dog {
+  id String @id @default(cuid())
+  name String
+  breed String
+  birthday DateTime
+  gender DogGender
+  neutered Boolean @default(false)
+  weightKg Float
+  createdAt DateTime @default(now())
+}
+
+enum DogGender {
+  MALE
+  FEMALE
+}
