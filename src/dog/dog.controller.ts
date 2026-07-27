@@ -8,6 +8,7 @@ import {
   Param,
 } from '@nestjs/common';
 import { DogService } from './dog.service';
+import { CreateDogDto } from './dto/create-dog.dto';
 
 @Controller('dog')
 export class DogController {
@@ -16,14 +17,7 @@ export class DogController {
   @Post()
   create(
     @Body()
-    data: {
-      name: string;
-      breed: string;
-      birthday: Date;
-      gender: 'MALE' | 'FEMALE';
-      neutered: boolean;
-      weightKg: number;
-    },
+    data: CreateDogDto,
   ) {
     return this.dogService.create(data);
   }
