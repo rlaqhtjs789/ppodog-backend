@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateDogDto } from './dto/create-dog.dto';
 import { UpdateDogDto } from './dto/update-dog.dto';
@@ -14,15 +14,21 @@ export class DogService {
   findAll() {
     return this.prisma.dog.findMany();
   }
-  findOne(id: string) {
-    return this.prisma.dog.findUnique({ where: { id } });
+  async findOne(id: string) {
+    const dog = await this.prisma.dog.findUnique({ where: { id } });
+    if (!dog) {
+      throw new NotFoundException(`Dog with ID ${id} not found`);
+    }
+    return dog;
   }
 
-  update(id: string, data: UpdateDogDto) {
+  async update(id: string, data: UpdateDogDto) {
+    await this.findOne(id); // Check if the dog exists before updating
     return this.prisma.dog.update({ where: { id }, data });
   }
 
-  remove(id: string) {
+  async remove(id: string) {
+    await this.findOne(id); // Check if the dog exists before deleting
     return this.prisma.dog.delete({ where: { id } });
   }
 }
