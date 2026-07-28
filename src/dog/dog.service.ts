@@ -1,18 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
+import { CreateDogDto } from './dto/create-dog.dto';
+import { UpdateDogDto } from './dto/update-dog.dto';
 
 @Injectable()
 export class DogService {
   constructor(private prisma: PrismaService) {}
 
-  create(data: {
-    name: string;
-    breed: string;
-    birthday: Date;
-    gender: 'MALE' | 'FEMALE';
-    neutered: boolean;
-    weightKg: number;
-  }) {
+  create(data: CreateDogDto) {
     return this.prisma.dog.create({ data });
   }
 
@@ -23,17 +18,7 @@ export class DogService {
     return this.prisma.dog.findUnique({ where: { id } });
   }
 
-  update(
-    id: string,
-    data: {
-      name?: string;
-      breed?: string;
-      birthday?: Date;
-      gender?: 'MALE' | 'FEMALE';
-      neutered?: boolean;
-      weightKg?: number;
-    },
-  ) {
+  update(id: string, data: UpdateDogDto) {
     return this.prisma.dog.update({ where: { id }, data });
   }
 
