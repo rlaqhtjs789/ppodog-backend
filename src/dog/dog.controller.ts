@@ -11,7 +11,7 @@ import { DogService } from './dog.service';
 import { CreateDogDto } from './dto/create-dog.dto';
 import { UpdateDogDto } from './dto/update-dog.dto';
 
-@Controller('dog')
+@Controller('dogs')
 export class DogController {
   constructor(private dogService: DogService) {}
 
