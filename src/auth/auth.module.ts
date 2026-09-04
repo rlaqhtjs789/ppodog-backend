@@ -13,6 +13,7 @@ import { AuthGuard } from './auth.guard';
       signOptions: { expiresIn: '1h' },
     }),
   ],
+  exports: [JwtModule, AuthGuard],
   controllers: [AuthController],
   providers: [AuthService, AuthGuard],
 })

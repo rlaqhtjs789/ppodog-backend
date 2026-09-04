@@ -7,28 +7,41 @@ import { UpdateDogDto } from './dto/update-dog.dto';
 export class DogService {
   constructor(private prisma: PrismaService) {}
 
-  create(data: CreateDogDto) {
-    return this.prisma.dog.create({ data });
+  create(userId: string, data: CreateDogDto) {
+    return this.prisma.dog.create({
+      data: {
+        ...data,
+        owner: {
+          connect: { id: userId },
+        },
+      },
+    });
   }
 
-  findAll() {
-    return this.prisma.dog.findMany();
+  findAll(userId: string) {
+    return this.prisma.dog.findMany({
+      where: {
+        ownerId: userId,
+      },
+    });
   }
-  async findOne(id: string) {
-    const dog = await this.prisma.dog.findUnique({ where: { id } });
+  async findOne(userId: string, id: string) {
+    const dog = await this.prisma.dog.findFirst({
+      where: { id, ownerId: userId },
+    });
     if (!dog) {
       throw new NotFoundException(`Dog with ID ${id} not found`);
     }
     return dog;
   }
 
-  async update(id: string, data: UpdateDogDto) {
-    await this.findOne(id); // Check if the dog exists before updating
+  async update(userId: string, id: string, data: UpdateDogDto) {
+    await this.findOne(userId, id); // Check if the dog exists before updating
     return this.prisma.dog.update({ where: { id }, data });
   }
 
-  async remove(id: string) {
-    await this.findOne(id); // Check if the dog exists before deleting
+  async remove(userId: string, id: string) {
+    await this.findOne(userId, id); // Check if the dog exists before deleting
     return this.prisma.dog.delete({ where: { id } });
   }
 }
