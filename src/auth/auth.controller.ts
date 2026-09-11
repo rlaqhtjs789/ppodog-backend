@@ -1,15 +1,27 @@
-import { Controller, Post, Get, Body, UseGuards, Req } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Body,
+  UseGuards,
+  Req,
+  HttpStatus,
+  HttpCode,
+} from '@nestjs/common';
 import { AuthService } from './auth.service';
 import { AuthGuard } from './auth.guard';
 import type { AuthenticatedRequest } from './interfaces/authenticated-request.interface';
+import { KakaoLoginDto } from './dto/kakao-login.dto';
 
 @Controller('auth')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
-  @Post('login')
-  login(@Body('userId') userId: string) {
-    return this.authService.login(userId);
+  @Post('kakao')
+  @HttpCode(HttpStatus.OK)
+  kakaoLogin(@Body() dto: KakaoLoginDto) {
+    const { accessToken } = dto;
+    return this.authService.loginWithKakao(accessToken);
   }
 
   @Get('me')
