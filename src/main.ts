@@ -17,7 +17,8 @@ async function bootstrap() {
   const swagger = new DocumentBuilder()
     .setTitle('뽀독 API')
     .setDescription('뽀독 API 문서')
-    .setVersion('1.0');
+    .setVersion('1.0')
+    .addBearerAuth();
 
   const document = SwaggerModule.createDocument(app, swagger.build());
   SwaggerModule.setup('api', app, document);

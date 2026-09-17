@@ -12,12 +12,17 @@ import {
 import { DogService } from './dog.service';
 import { CreateDogDto } from './dto/create-dog.dto';
 import { UpdateDogDto } from './dto/update-dog.dto';
-import { ApiCreatedResponse, ApiOkResponse } from '@nestjs/swagger';
+import {
+  ApiBearerAuth,
+  ApiCreatedResponse,
+  ApiOkResponse,
+} from '@nestjs/swagger';
 import { DogEntity } from './entities/dog.entity';
 import { AuthGuard } from 'src/auth/auth.guard';
 import type { AuthenticatedRequest } from 'src/auth/interfaces/authenticated-request.interface';
 
 @Controller('dogs')
+@ApiBearerAuth()
 @UseGuards(AuthGuard)
 export class DogController {
   constructor(private dogService: DogService) {}
